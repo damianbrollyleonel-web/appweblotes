@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Control de Lotes IQMEH Canal Moderno</title>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+
+<h2>Control de Lotes - Escaneo QR</h2>
+
+<div id="reader" style="width:300px;"></div>
+
+<form id="formulario">
+
+    <h3>Responsable</h3>
+    <input type="text" id="responsable" required>
+
+    <h3>Datos del QR</h3>
+    <input type="text" id="codigo_material" placeholder="Código Material" readonly><br><br>
+    <input type="number" id="unidades_por_caja" placeholder="Unidades por Caja" readonly><br><br>
+    <input type="text" id="lote" placeholder="Lote" readonly><br><br>
+
+    <h3>Fechas</h3>
+    <input type="date" id="fecha_fabricacion"><br><br>
+    <input type="date" id="fecha_vencimiento"><br><br>
+
+    <h3>Cantidad</h3>
+    <input type="number" id="cantidad" required><br><br>
+
+    <h3>Tipo Movimiento</h3>
+    <input type="radio" name="tipo" value="INGRESO" checked> Ingreso
+    <input type="radio" name="tipo" value="SALIDA"> Salida
+    <br><br>
+
+    <button type="submit">Guardar Movimiento</button>
+
+</form>
+
+<script>
+
+function excelDateToJSDate(serial) {
+    const utc_days  = Math.floor(serial - 25569);
+    const utc_value = utc_days * 86400;                                        
+    const date_info = new Date(utc_value * 1000);
+    return date_info.toISOString().split('T')[0];
+}
+
+function onScanSuccess(decodedText) {
+
+    const partes = decodedText.split("|");
+
+    document.getElementById("codigo_material").value = partes[0];
+    document.getElementById("unidades_por_caja").value = partes[1];
+    document.getElementById("lote").value = partes[2];
+
+    document.getElementById("fecha_fabricacion").value = excelDateToJSDate(parseInt(partes[3]));
+    document.getElementById("fecha_vencimiento").value = excelDateToJSDate(parseInt(partes[4]));
+}
+
+const html5QrCode = new Html5Qrcode("reader");
+Html5Qrcode.getCameras().then(devices => {
+    html5QrCode.start(
+        devices[0].id,
+        { fps: 10, qrbox: 250 },
+        onScanSuccess
+    );
+});
+
+document.getElementById("formulario").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const data = {
+        responsable: document.getElementById("responsable").value,
+        codigo_material: document.getElementById("codigo_material").value,
+        unidades_por_caja: parseInt(document.getElementById("unidades_por_caja").value),
+        lote: document.getElementById("lote").value,
+        fecha_fabricacion: document.getElementById("fecha_fabricacion").value,
+        fecha_vencimiento: document.getElementById("fecha_vencimiento").value,
+        cantidad: parseInt(document.getElementById("cantidad").value),
+        tipo_movimiento: document.querySelector('input[name="tipo"]:checked').value
+    };
+
+    fetch("/movimientos", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(result => {
+        alert("Movimiento guardado correctamente");
+        console.log(result);
+    })
+    .catch(error => {
+        alert("Error al guardar");
+        console.error(error);
+    });
+
+});
+
+</script>
+
+</body>
+</html>
