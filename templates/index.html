@@ -1,12 +1,77 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Control de Lotes IQMEH Canal Moderno</title>
-    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<title>TRAZABILIDAD DE LOTES IQMEH CANAL MODERNO</title>
+
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+<style>
+
+body{
+font-family: Arial, Helvetica, sans-serif;
+background:#f4f6f9;
+padding:20px;
+}
+
+.container{
+max-width:500px;
+margin:auto;
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h1{
+text-align:center;
+color:#2c3e50;
+}
+
+label{
+font-weight:bold;
+margin-top:10px;
+display:block;
+}
+
+input, select{
+width:100%;
+padding:8px;
+margin-top:5px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+background:#2980b9;
+color:white;
+border:none;
+padding:10px;
+margin-top:15px;
+width:100%;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1f6391;
+}
+
+.scan-btn{
+background:#27ae60;
+margin-bottom:15px;
+}
+
+</style>
+
 </head>
 <body>
 
-<h2>Control de Lotes - Escaneo QR</h2>
+<h2>TRAZABILIDAD DE LOTES - IQMEH CANAL MODERNO</h2>
+
+<button onclick="iniciarEscaneo()" class="scan-btn">
+DISPARAR QR
+</button>
 
 <div id="reader" style="width:300px;"></div>
 
@@ -57,14 +122,17 @@ function onScanSuccess(decodedText) {
     document.getElementById("fecha_vencimiento").value = excelDateToJSDate(parseInt(partes[4]));
 }
 
+function iniciarEscaneo(){
+
 const html5QrCode = new Html5Qrcode("reader");
-Html5Qrcode.getCameras().then(devices => {
-    html5QrCode.start(
-        devices[0].id,
-        { fps: 10, qrbox: 250 },
-        onScanSuccess
-    );
-});
+
+html5QrCode.start(
+{ facingMode: "environment" },
+{ fps: 10, qrbox: 250 },
+onScanSuccess
+);
+
+}
 
 document.getElementById("formulario").addEventListener("submit", function(e) {
     e.preventDefault();
