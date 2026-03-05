@@ -80,17 +80,45 @@ DISPARAR QR
     <h3>Responsable</h3>
     <input type="text" id="responsable" required>
 
+    <label>Cliente</label>
+
+    <select id="cliente">
+
+    <option value="CENCOSUD RETAIL PERU S.A.">CENCOSUD RETAIL PERU S.A.</option>
+
+    <option value="SOLANA COMERCIAL S.A.">SOLANA COMERCIAL S.A.</option>
+
+    <option value="SUPERMERCADOS PERUANOS S.A.">SUPERMERCADOS PERUANOS S.A.</option>
+
+    <option value="HIPERMERCADOS TOTTUS S.A.">HIPERMERCADOS TOTTUS S.A.</option>
+
+    <option value="HIPERMERCADOS TOTTUS ORIENTE S.A.">HIPERMERCADOS TOTTUS ORIENTE S.A.</option>
+
+    </select>
+
     <h3>Datos del QR</h3>
-    <input type="text" id="codigo_material" placeholder="Código Material" readonly><br><br>
-    <input type="number" id="unidades_por_caja" placeholder="Unidades por Caja" readonly><br><br>
-    <input type="text" id="lote" placeholder="Lote" readonly><br><br>
+
+    <label>Código Material</label>
+    <input type="text" id="codigo_material" readonly>
+
+    <label>Unidades por Caja</label>
+    <input type="number" id="unidades_por_caja" readonly>
+
+    <label>Lote</label>
+    <input type="text" id="lote" readonly>
 
     <h3>Fechas</h3>
-    <input type="date" id="fecha_fabricacion"><br><br>
-    <input type="date" id="fecha_vencimiento"><br><br>
+
+    <label>Fecha Fabricación</label>
+    <input type="date" id="fecha_fabricacion">
+
+    <label>Fecha Vencimiento</label>
+    <input type="date" id="fecha_vencimiento">
 
     <h3>Cantidad</h3>
-    <input type="number" id="cantidad" required><br><br>
+
+    <label>Cantidad de unidades_por_caja</label>
+    <input type="number" id="cantidad" required>
 
     <h3>Tipo Movimiento</h3>
     <input type="radio" name="tipo" value="INGRESO" checked> Ingreso
